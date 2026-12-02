@@ -24,29 +24,29 @@ SENTINEL-FLOW follows a metadata-processing and anomaly-analysis pipeline. It tr
 
 ```mermaid
 flowchart TD
-    subgraph Sources["1. Data sources"]
-        A[Authorised flow metadata]
-        B[Synthetic flow records]
+    subgraph Sources["DATA SOURCES"]
+        A[Flow metadata]
+        B[Synthetic flows]
         C[Evaluation labels]
     end
-    subgraph Pipeline["2. Processing pipeline"]
-        A --> D[Ingestion and schema validation]
+    subgraph Prep["PREPROCESSING"]
+        A --> D[Validate records]
         B --> D
-        D --> E[Cleaning and normalisation]
-        E --> F[Flow feature extraction]
+        D --> E[Clean and normalise]
+        E --> F[Extract features]
     end
-    subgraph Analytics["3. Behaviour analytics"]
-        F --> G[Normal-behaviour baseline]
-        F --> H[Anomaly detection model]
-        G --> I[Anomaly scoring]
+    subgraph Detect["BEHAVIOUR ANALYSIS"]
+        F --> G[Traffic baseline]
+        F --> H[Anomaly model]
+        G --> I[Score behaviour]
         H --> I
-        I --> J[Alert classification]
-        J --> K[Feature-based explanation]
+        I --> J[Classify alerts]
+        J --> K[Explain features]
     end
-    subgraph Output["4. Analyst and evaluation outputs"]
-        K --> L[Alert records and summaries]
-        L --> M[Analyst dashboard]
-        C --> N[Evaluation and error analysis]
+    subgraph Results["OUTPUTS"]
+        K --> L[Alert summary]
+        L --> M[Analyst view]
+        C --> N[Evaluate results]
         I --> N
     end
 ```
