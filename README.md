@@ -20,17 +20,47 @@ SENTINEL-FLOW explores behavioural analytics over safely collected or synthetic 
 
 ## 3. System architecture
 
+SENTINEL-FLOW follows a metadata-processing and anomaly-analysis pipeline. It transforms authorised or synthetic flow records into structured features, evaluates behavioural deviations, and presents explainable alerts for analyst review.
+
 ```mermaid
 flowchart TD
-    A[Public or synthetic flow records] --> B[Schema validation]
-    B --> C[Feature engineering]
-    C --> D[Baseline and anomaly models]
-    D --> E[Alert scoring]
-    E --> F[Explanation layer]
-    F --> G[Analyst-facing summary]
-    H[Evaluation labels] --> I[Metrics and error analysis]
-    E --> I
+    subgraph Sources["1. Data sources"]
+        A[Authorised flow metadata]
+        B[Synthetic flow records]
+        C[Evaluation labels]
+    end
+    subgraph Pipeline["2. Processing pipeline"]
+        A --> D[Ingestion and schema validation]
+        B --> D
+        D --> E[Cleaning and normalisation]
+        E --> F[Flow feature extraction]
+    end
+    subgraph Analytics["3. Behaviour analytics"]
+        F --> G[Normal-behaviour baseline]
+        F --> H[Anomaly detection model]
+        G --> I[Anomaly scoring]
+        H --> I
+        I --> J[Alert classification]
+        J --> K[Feature-based explanation]
+    end
+    subgraph Output["4. Analyst and evaluation outputs"]
+        K --> L[Alert records and summaries]
+        L --> M[Analyst dashboard]
+        C --> N[Evaluation and error analysis]
+        I --> N
+    end
 ```
+
+**Architectural layers**
+
+1. **Data-source layer:** Accepts permitted flow-level metadata or generated records; payload contents are outside the analysis scope.
+2. **Ingestion layer:** Validates fields, handles missing or malformed records, and normalises input values.
+3. **Feature layer:** Derives aggregate indicators such as flow duration, packet and byte counts, and timing statistics.
+4. **Detection layer:** Establishes behavioural baselines and computes anomaly scores using statistical or machine-learning methods.
+5. **Explanation layer:** Associates alerts with the observable features that contributed to their scores.
+6. **Presentation and evaluation layer:** Displays alert summaries and compares detections with available labels during evaluation.
+
+**Data flow:** Flow records pass through validation and feature extraction before reaching the detection models. Scored events are converted into explainable alerts; labelled records are used separately to evaluate detection quality.
 
 ## 4. Core components
 
