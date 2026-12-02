@@ -70,8 +70,9 @@ No detection accuracy or operational deployment is claimed yet.
 
 ## 8. Scope and responsible use
 
-This project is for defensive network monitoring and academic experimentation. It analyses aggregate metadata, not decrypted content. It will not include instructions for intercepting private communications, evading monitoring, or disrupting networks. Any future live-data integration would require explicit authorisation and appropriate privacy safeguards.
+SENTINEL-FLOW is limited to defensive analysis of flow-level metadata, such as connection duration, packet and byte counts, and timing summaries. The analysis is designed for authorised datasets, controlled synthetic records, or explicitly permitted monitoring environments.
 
+The system does not inspect decrypted payloads, identify the content of private communications, or perform network intrusion or disruption. An anomaly is an indicator for investigation, not proof of malicious activity. Detection quality depends on dataset representativeness, feature selection, and the operating environment; false positives and previously unseen behaviours must be considered.
 
 ---
 *An exploration of explainable, privacy-conscious network behaviour analytics.*
